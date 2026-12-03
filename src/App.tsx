@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import type { Lang } from './data/profile';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -18,7 +18,7 @@ export function App() {
   }, [lang]);
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="flex min-h-screen flex-col bg-[#141414] text-[#e4e4e7]">
         <Header lang={lang} setLang={setLang} />
         <div className="flex-1">
@@ -30,7 +30,7 @@ export function App() {
         </div>
         <Footer lang={lang} />
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
