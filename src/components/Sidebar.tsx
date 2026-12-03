@@ -59,7 +59,10 @@ export function Sidebar({ lang }: SidebarProps) {
           </h2>
           <div className="space-y-2.5">
             {profile.education.map((edu, idx) => (
-              <div key={idx} className="rounded-lg bg-[#212121] p-2.5 text-xs">
+              <div
+                key={idx}
+                className="rounded-lg border border-transparent bg-[#212121] p-2.5 text-xs transition-all duration-200 hover:scale-[1.02] hover:border-[#228e5d]/50 hover:bg-[#252525]"
+              >
                 <div className="flex items-center justify-between font-medium text-[#e4e4e7]">
                   <span>{edu.school[lang]}</span>
                   <span className="text-[#2bad72]">{edu.year}</span>
@@ -81,7 +84,7 @@ export function Sidebar({ lang }: SidebarProps) {
             {profile.stack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-[#2d2d2d] bg-[#212121] px-2 py-1 text-xs font-medium text-[#e4e4e7]"
+                className="cursor-default rounded-md border border-[#2d2d2d] bg-[#212121] px-2 py-1 text-xs font-medium text-[#e4e4e7] transition-all duration-150 hover:scale-105 hover:border-[#228e5d]/60 hover:text-[#2bad72]"
               >
                 {tech}
               </span>
@@ -95,8 +98,9 @@ export function Sidebar({ lang }: SidebarProps) {
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-lg border border-[#2d2d2d] bg-[#212121] px-3 py-2 text-xs font-semibold text-[#e4e4e7] transition-colors hover:border-[#3f3f46] hover:bg-[#262626]"
+            className="group relative flex items-center justify-center gap-2 overflow-hidden rounded-lg border border-[#2d2d2d] bg-[#212121] px-3 py-2 text-xs font-semibold text-[#e4e4e7] transition-all duration-200 hover:scale-[1.03] hover:border-[#3f3f46] hover:bg-[#262626] active:scale-[0.98]"
           >
+            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             <Code2 className="h-4 w-4" />
             GitHub
           </a>
@@ -104,8 +108,9 @@ export function Sidebar({ lang }: SidebarProps) {
             href={profile.telegramBot}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-lg bg-[#228e5d] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2bad72]"
+            className="group relative flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-[#228e5d] px-3 py-2 text-xs font-semibold text-white transition-all duration-200 hover:scale-[1.03] hover:bg-[#2bad72] active:scale-[0.98]"
           >
+            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             <Send className="h-4 w-4" />
             Telegram
           </a>

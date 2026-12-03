@@ -433,7 +433,7 @@ export const projects: Project[] = [
         'Bring Your Own Key (BYOK) mode for full functionality without a hosted backend',
       ],
     },
-    stack: ['React Native', 'TypeScript', 'iOS', 'Android', 'Groq API', 'LLaMA 3.3', 'SRS'],
+    stack: ['Flutter', 'Dart', 'Isar', 'iOS', 'Android', 'Groq API', 'LLaMA 3.3'],
     status: 'active',
     links: {
       github: 'https://github.com/Xenofff/LinguaVibe-2.0',

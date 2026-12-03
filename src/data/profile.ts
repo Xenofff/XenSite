@@ -4,7 +4,7 @@ export const profile = {
   nickname: 'Xenoff',
   avatar: 'https://github.com/Xenofff.png',
   github: 'https://github.com/Xenofff',
-  telegramBot: 'https://t.me/xenoff_feedback_bot', // Replace with your actual bot username
+  telegramBot: 'https://t.me/Starover_off',
   email: 'hhsjhjsh@gmail.com',
   name: {
     ru: 'Владимир Староверов',
@@ -27,7 +27,7 @@ export const profile = {
     en: 'Moscow',
   },
   bio: {
-    ru: 'Разрабатываю бэкенд-сервисы, Telegram-ботов, десктоп-утилиты и веб-приложения. Имею профильный бэкграунд в информационной безопасности.',
+    ru: 'Разрабатываю бэкенд-сервисы, Telegram-ботов, десктоп-утилиты и веб-приложения. Профильный бэкграунд в информационной безопасности.',
     en: 'Building backend services, Telegram bots, desktop utilities, and web apps. Background in Information Security.',
   },
   education: [
@@ -56,6 +56,6 @@ export const profile = {
     'Linux / Bash',
     'Git',
     'C# / .NET',
-    'InfoSec',
+    'Linux / Networking',
   ],
 };

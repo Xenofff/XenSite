@@ -35,8 +35,9 @@ export function HomePage({ lang }: HomePageProps) {
             >
               <Link
                 to={`/project/${project.slug}`}
-                className="group flex h-full flex-col justify-between rounded-xl border border-[#2d2d2d] bg-[#1b1b1b] p-4 transition-all hover:border-[#228e5d]/60 hover:bg-[#212121]"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#2d2d2d] bg-[#1b1b1b] p-4 transition-all duration-200 hover:scale-[1.015] hover:border-[#228e5d]/60 hover:bg-[#212121]"
               >
+                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.04] to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Code2, Smartphone, CheckCircle2, X } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Code2, Smartphone, CheckCircle2, X, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
 import type { Lang } from '../data/profile';
 import { projects } from '../data/projects';
 
@@ -13,6 +13,12 @@ export function ProjectPage({ lang }: ProjectPageProps) {
   const { slug } = useParams<{ slug: string }>();
   const project = projects.find((p) => p.slug === slug);
   const [activeImage, setActiveImage] = useState<{ src: string; caption: string } | null>(null);
+  const [zoom, setZoom] = useState(1);
+
+  const openImage = (src: string, caption: string) => {
+    setZoom(1);
+    setActiveImage({ src, caption });
+  };
 
   if (!project) {
     return (
@@ -140,9 +146,7 @@ export function ProjectPage({ lang }: ProjectPageProps) {
                 <button
                   key={idx}
                   type="button"
-                  onClick={() =>
-                    setActiveImage({ src: shot.src, caption: shot.caption[lang] })
-                  }
+                  onClick={() => openImage(shot.src, shot.caption[lang])}
                   className="group overflow-hidden rounded-lg border border-[#2d2d2d] bg-[#141414] text-left transition-colors hover:border-[#228e5d]/60"
                 >
                   <div className="aspect-video w-full overflow-hidden bg-[#141414]">
@@ -165,28 +169,68 @@ export function ProjectPage({ lang }: ProjectPageProps) {
 
       {activeImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 backdrop-blur-sm sm:p-6"
           onClick={() => setActiveImage(null)}
         >
           <div
-            className="relative max-h-[90vh] max-w-5xl overflow-hidden rounded-xl border border-[#2d2d2d] bg-[#1b1b1b] shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-[92vw] flex-col overflow-hidden rounded-xl border border-[#2d2d2d] bg-[#1b1b1b] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={() => setActiveImage(null)}
-              className="absolute right-3 top-3 z-10 rounded-lg bg-black/60 p-1.5 text-[#e4e4e7] transition-colors hover:bg-[#228e5d] hover:text-white"
-              aria-label="Close"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <img
-              src={activeImage.src}
-              alt={activeImage.caption}
-              className="max-h-[80vh] w-full object-contain bg-[#141414]"
-            />
-            <div className="border-t border-[#2d2d2d] px-4 py-2.5 text-sm text-[#e4e4e7]">
-              {activeImage.caption}
+            {/* Top bar with zoom controls */}
+            <div className="flex items-center justify-between border-b border-[#2d2d2d] bg-[#1b1b1b] px-4 py-2.5">
+              <span className="truncate pr-4 text-sm font-medium text-[#e4e4e7]">
+                {activeImage.caption}
+              </span>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.max(0.5, +(z - 0.25).toFixed(2)))}
+                  className="rounded-lg border border-[#2d2d2d] bg-[#212121] p-1.5 text-[#e4e4e7] transition-colors hover:border-[#228e5d]/60 hover:text-[#2bad72]"
+                  aria-label="Zoom out"
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </button>
+                <span className="min-w-[3.2rem] text-center text-xs font-medium text-[#a1a1aa]">
+                  {Math.round(zoom * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.min(3, +(z + 0.25).toFixed(2)))}
+                  className="rounded-lg border border-[#2d2d2d] bg-[#212121] p-1.5 text-[#e4e4e7] transition-colors hover:border-[#228e5d]/60 hover:text-[#2bad72]"
+                  aria-label="Zoom in"
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoom(1)}
+                  className="rounded-lg border border-[#2d2d2d] bg-[#212121] p-1.5 text-[#e4e4e7] transition-colors hover:border-[#228e5d]/60 hover:text-[#2bad72]"
+                  aria-label="Reset zoom"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveImage(null)}
+                  className="ml-2 rounded-lg bg-[#212121] p-1.5 text-[#e4e4e7] transition-colors hover:bg-[#228e5d] hover:text-white"
+                  aria-label="Close"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Scrollable & zoomable image container */}
+            <div className="flex-1 overflow-auto bg-[#141414] p-2 sm:p-4">
+              <div className="flex min-h-full items-center justify-center">
+                <img
+                  src={activeImage.src}
+                  alt={activeImage.caption}
+                  onClick={() => setZoom((z) => (z === 1 ? 1.75 : 1))}
+                  style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
+                  className="max-h-[78vh] w-auto cursor-zoom-in object-contain transition-transform duration-200"
+                />
+              </div>
             </div>
           </div>
         </div>
