@@ -70,14 +70,14 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        src: '/screenshots/gidcam/catalog.jpg',
+        src: 'screenshots/gidcam/catalog.jpg',
         caption: {
           ru: 'Каталог камер с фильтрацией по странам, городам и поиском',
           en: 'Webcam catalog with country/city filters and search',
         },
       },
       {
-        src: '/screenshots/gidcam/stream.jpg',
+        src: 'screenshots/gidcam/stream.jpg',
         caption: {
           ru: 'Страница онлайн-трансляции с описанием и похожими камерами',
           en: 'Live stream page with description and related cameras',
@@ -150,28 +150,28 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        src: '/screenshots/xenrgb/dashboard.png',
+        src: 'screenshots/xenrgb/dashboard.png',
         caption: {
           ru: 'Dashboard — интерактивный 2D-канвас расположения устройств',
           en: 'Dashboard — Interactive 2D Spatial Desktop Canvas',
         },
       },
       {
-        src: '/screenshots/xenrgb/devices.png',
+        src: 'screenshots/xenrgb/devices.png',
         caption: {
           ru: 'Devices — управление устройствами (Native JS, WLED, OpenRGB)',
           en: 'Devices — Native JS plugins, WLED, and OpenRGB management',
         },
       },
       {
-        src: '/screenshots/xenrgb/effects.jpg',
+        src: 'screenshots/xenrgb/effects.jpg',
         caption: {
           ru: 'Effects — библиотека эффектов и настройка цветовых палитр',
           en: 'Effects — Built-in effects library and color customization',
         },
       },
       {
-        src: '/screenshots/xenrgb/automation.png',
+        src: 'screenshots/xenrgb/automation.png',
         caption: {
           ru: 'Automation — автоматизация по состоянию экрана и режим Good Night',
           en: 'Automation — Display state detection and Good Night mode',
@@ -217,21 +217,21 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        src: '/screenshots/radioearth/desktop.jpg',
+        src: 'screenshots/radioearth/desktop.jpg',
         caption: {
           ru: 'Десктоп-версия — 3D-глобус с линией дня и ночи и списком станций',
           en: 'Desktop view — 3D globe with day/night terminator and station list',
         },
       },
       {
-        src: '/screenshots/radioearth/mobile-globe.jpg',
+        src: 'screenshots/radioearth/mobile-globe.jpg',
         caption: {
           ru: 'Мобильная версия — 3D-глобус, телеметрия и тактический прицел',
           en: 'Mobile view — 3D globe, telemetry, and tactical crosshairs',
         },
       },
       {
-        src: '/screenshots/radioearth/mobile-search.jpg',
+        src: 'screenshots/radioearth/mobile-search.jpg',
         caption: {
           ru: 'Мобильная версия — поиск станций по городам, странам и жанрам',
           en: 'Mobile view — search by station, city, country, and genre',
@@ -274,14 +274,14 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        src: '/screenshots/jsconvert/home.png',
+        src: 'screenshots/jsconvert/home.png',
         caption: {
           ru: 'Главная страница со списком всех конвертеров и инструментов',
           en: 'Main page with all image, PDF, audio, and data tools',
         },
       },
       {
-        src: '/screenshots/jsconvert/converter.png',
+        src: 'screenshots/jsconvert/converter.png',
         caption: {
           ru: 'Пример конвертера (HEIC в PNG) с drag-and-drop загрузкой',
           en: 'Converter example (HEIC to PNG) with drag-and-drop interface',
@@ -387,14 +387,14 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        src: '/screenshots/metaclean/home.jpg',
+        src: 'screenshots/metaclean/home.jpg',
         caption: {
           ru: 'Главная страница MetaClean с инструментами приватности',
           en: 'MetaClean main page with privacy tools',
         },
       },
       {
-        src: '/screenshots/metaclean/photo-clean.png',
+        src: 'screenshots/metaclean/photo-clean.png',
         caption: {
           ru: 'Инструмент удаления метаданных из фотографий (JPG, PNG, WEBP)',
           en: 'Photo metadata removal tool (JPG, PNG, WEBP)',
